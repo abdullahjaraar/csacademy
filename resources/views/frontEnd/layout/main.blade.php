@@ -1,0 +1,5 @@
+@include('frontEnd.layout.head')
+@yield('header')
+@include('frontEnd.layout.navbar')
+@yield('main-content')
+@include('frontEnd.layout.footer')
