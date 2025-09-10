@@ -37,6 +37,20 @@ class adminController extends Controller
         $student = Enrollment::join('users', 'users.id', '=', 'enrollments.enrolls')->get();
         $students = $student->unique()->count('enrolls');
 
+        return view('admin.dashboard.admindashboard' ,
+            compact([
+                'active',
+                'students', 
+                'courses',
+                'videocourses',
+                'students',
+                'users',
+                'teachers',
+                'myTeacher',
+                'course'
+            ])        
+        );
+
         return view('admin.dashboard.admindashboard', 
             compact('courses', 'active', 'course', 'videocourses', 'students', 
                 'myTeacher', 'users','teachers'));
